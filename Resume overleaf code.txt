@@ -1,0 +1,259 @@
+Resume overleaf code:
+
+
+
+\documentclass[10pt, letterpaper]{article}
+
+%==================== PAGE SETUP ====================
+\usepackage[
+    ignoreheadfoot,
+    top=2cm,
+    bottom=2cm,
+    left=2cm,
+    right=2cm,
+    footskip=1.0cm
+]{geometry}
+
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0,0,0}
+
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={Vasanthi Velagala's CV},
+    pdfauthor={Vasanthi Velagala},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{needspace}
+\usepackage{iftex}
+
+%==================== ATS READABLE ====================
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[T1]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+\usepackage{charter}
+
+%==================== GLOBAL SETTINGS ====================
+\raggedright
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\columnsep}{0.15cm}
+\pagenumbering{gobble}
+
+\titleformat{\section}
+  {\needspace{4\baselineskip}\bfseries\large}
+  {}
+  {0pt}
+  {}
+  [\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{-1pt}{0.3cm}{0.2cm}
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$}
+
+%==================== CUSTOM ENVIRONMENTS ====================
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.1cm,
+        parsep=0.1cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{0pt}{0pt}
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill,4.5cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\begin{document}
+
+%==================== HEADER ====================
+\begin{center}
+    % Name (Large)
+    {\fontsize{16pt}{16pt}\selectfont \textbf{Vasanthi Velagala}}
+
+    \vspace{5pt}
+
+    % Contact details (Smaller)
+    {\normalsize
+    Gudivada, Dist. Krishna, India \;|\;
+    \href{mailto:vasanthivelagala@gmail.com}{vasanthivelagala@gmail.com} \;|\;
+    +91 7780447858 \;|\;
+    \href{https://www.linkedin.com/in/vasanthi-velagala-39ba11214}{LinkedIn Profile}
+    }
+\end{center}
+
+\vspace{-0.3cm}
+
+%==================== CAREER OBJECTIVE ====================
+\section{Career Objective}
+Motivated and detail-oriented MCA graduate with hands-on experience in creating static web pages using HTML5, CSS3, JavaScript, React, and good knowledge of programming. Seeking an entry-level position where I can utilize my technical skills and contribute to the growth of a dynamic organization.
+
+%==================== INTERNSHIP ====================
+\section{Internship}
+\begin{onecolentry}
+\textbf{Software Engineering Intern | People Tech Group, Adoni | March 2025 -- Aug 2025}
+\begin{highlights}
+    \item Gained hands-on experience in advanced C++ programming using OOP, and multithreading.
+    \item Utilized Git and GitHub for version control.
+    \item Applied design patterns and OOP principles to enhance code maintainability and scalability.
+    \item Strengthened technical and problem-solving skills through real-time projects.
+\end{highlights}
+\end{onecolentry}
+
+
+\vspace{2mm}
+
+
+\textbf{AI Developer Intern – People Media Factory | Oct 2025 -- Present}
+
+\vspace{1mm}
+
+\textbf{Voice Cloning System (RVC)}
+\begin{itemize}[label=\textbullet]
+    \item Developed a voice cloning system using RVC with a Telugu speech dataset.
+    \item Preprocessed audio data including segmentation, pitch extraction, and feature generation.
+    \item Trained and fine-tuned the model using GPU for improved voice quality.
+    \item Used FAISS indexing to enhance accuracy and natural-sounding output.
+\end{itemize}
+
+\textbf{YouTube Audio Extractor}
+\begin{itemize}[label=\textbullet]
+    \item Built a tool to extract and convert YouTube videos into audio files.
+    \item Developed a web interface using Python and FastAPI.
+    \item Implemented audio processing and file handling for smooth downloads.
+    \item Improved performance and handled errors for better user experience.
+\end{itemize}
+
+
+%==================== EDUCATION ====================
+\section{Education}
+
+\begin{twocolentry}{2022 -- 2024}
+\textbf{Sri Padmavati Mahila Visva Vidyalayam}, MCA
+\end{twocolentry}
+
+\begin{onecolentry}
+\begin{highlights}
+    \item Percentage: 81
+\end{highlights}
+\end{onecolentry}
+
+\vspace{0.15cm}
+
+\begin{twocolentry}{2019 -- 2022}
+\textbf{Akkineni Nageswara Rao College}, B.Sc. (MSCs)
+\end{twocolentry}
+
+\begin{onecolentry}
+\begin{highlights}
+    \item Percentage: 91
+\end{highlights}
+\end{onecolentry}
+
+%==================== SKILLS ====================
+\section{Skills}
+\begin{onecolentry}
+\textbf{Programming Languages:}  Python, C++
+\end{onecolentry}
+
+\vspace{0.1cm}
+
+\begin{onecolentry}
+\textbf{Database:}  SQL
+\end{onecolentry}
+
+\vspace{0.1cm}
+
+\vspace{0.1cm}
+
+\begin{onecolentry}
+\textbf{Machine Learning:} Basics
+\end{onecolentry}
+
+\vspace{0.1cm}
+
+\begin{onecolentry}
+\textbf{Front-End:} HTML5, CSS3, React
+\end{onecolentry}
+
+\vspace{0.1cm}
+
+\begin{onecolentry}
+\textbf{Tools:} Git, GitHub, ComfyUI, VS code, Microsoft Office
+\end{onecolentry}
+
+%==================== PROJECTS ====================
+\section{Personal Projects}
+
+\begin{twocolentry}{2024}
+\textbf{Cozy Site for a Coffee Shop}
+\begin{highlights}
+    \item Developed a user-friendly website with an attractive UI allowing users to explore menu items, special coffees, and events.
+    \item Technologies Used: HTML, CSS, JavaScript, React
+\end{highlights}
+\end{twocolentry}
+
+\vspace{0.1cm}
+
+\begin{twocolentry}{2025}
+\textbf{Driving License Management System (C++)}
+\end{twocolentry}
+
+\begin{onecolentry}
+\begin{highlights}
+    \item Built a console-based application for license issuance and tracking.
+    \item Implemented file handling for data persistence and authentication.
+\end{highlights}
+\end{onecolentry}
+
+%==================== CERTIFICATIONS ====================
+\section{Certifications}
+\begin{onecolentry}
+\begin{highlights}
+    \item Python Programming — Besant Technologies
+    \item Web Development with WordPress — Smart Internz
+\end{highlights}
+\end{onecolentry}
+
+%==================== LANGUAGES ====================
+\section{Languages}
+\begin{onecolentry}
+\begin{highlights}
+    \item English
+    \item Telugu
+\end{highlights}
+\end{onecolentry}
+
+\end{document}

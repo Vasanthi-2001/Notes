@@ -1,0 +1,64 @@
+create virtual environment:
+->python -m venv rvcenv
+
+activate env:
+->rvcenv\Scripts\activate 
+
+Run the command:
+-> python infer-web.py
+
+->got the web RVC web interface
+
+-> Now trying to train the model
+
+
+
+
+
+
+*** Training with tanikella bharani voice: ***
+
+### Preparing the dataset
+
+->First created a folder with the name of Tanikella_Bharani, placed audio file into that folder.
+->cleaned the dataset with this command: "ffmpeg -i input.wav -af "highpass=f=80,lowpass=f=12000,afftdn=nf=-25,loudnorm" tb_clean.wav"
+->convert the dataset to RVC format by using this command:"ffmpeg -i input.wav -af "highpass=f=80,lowpass=f=12000,afftdn=nf=-25,loudnorm" tb_clean.wav"
+->split the dataset into clips using this command:"ffmpeg -i tb_40k.wav -f segment -segment_time 7 -c copy tb_%03d.wav"
+->deleted the temporary files: "del input.wav, del tb_clean.wav, del tb_40k.wav"
+
+### In the web UI
+
+#Train Tab:
+
+-> Experiment name: tbharani_v1
+   Target sample rate: 40k
+   F0: Enabled
+   Version: v2
+-> add path: dataset path(Eg: C:\sahith\Retrieval-based-Voice-Conversion-WebUI-main\datasets\Tanikella_Bharani)
+-> Click "Process Data" (wait until it will get success)
+-> It will create the folder inside the logs folder
+->Now click Feature extraction tab then it will create: 
+    logs/tbharani_v1/
+    config.json
+    3_feature768
+    2a_f0
+    2b-f0nsf
+->But we need another two files: "config.json, filelist.txt"(***IMP FILES)
+	* config.json: This file is same for every dataset so copy this file from previous dataset folder
+	* filelist.txt: Created manually with this code
+-> close the web UI	
+
+
+-> Train the model with this command:"python infer/modules/train/train.py -e tbharani_v1 -sr 40k -f0 1 -bs 16 -g 0 -te 500 -se 10 -pg assets/pretrained_v2/f0G40k.pth -pd assets/pretrained_v2/f0D40k.pth -l 0 -c 0 -sw 1 -v v2" 
+-> added the index file after completed training with this command "python -c "import os, faiss, numpy as np; exp_dir='logs/tbharani_v1'; feature_dir=os.path.join(exp_dir,'3_feature768'); feats=[np.load(os.path.join(feature_dir,f)) for f in os.listdir(feature_dir) if f.endswith('.npy')]; feats=np.concatenate(feats,axis=0).astype('float32'); dim=feats.shape[1]; n_ivf=min(1024,int(16*np.sqrt(feats.shape[0]))); quantizer=faiss.IndexFlatL2(dim); index=faiss.IndexIVFFlat(quantizer,dim,n_ivf,faiss.METRIC_L2); index.train(feats); index.add(feats); faiss.write_index(index,os.path.join(exp_dir,'added.index')); print('Index built successfully.')""
+-> Then restart the web interface
+
+->Then go to model inference tab select trained voice(tbharani_v1.pth)
+-> Then give the input audio, click to generate
+
+
+
+
+
+
+
